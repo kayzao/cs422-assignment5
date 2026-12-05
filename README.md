@@ -19,13 +19,15 @@ order and reorder the rows once before returning.
 
 ## Setup
 
-Create a virtual environment with Python 3.12 and install the pinned dependencies.
+Create a virtual environment with Python 3.10 and install the pinned dependencies.
 
 ```sh
-python3.12 -m venv .venv
+python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+The requirements file selects compatible package versions for the active Python.
 
 ## Verify correctness
 

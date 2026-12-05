@@ -1,2 +1,5 @@
-torch==2.15.0
-matplotlib==3.11.2
+# Python 3.10 uses the last compatible release series.
+torch==2.14.1; python_version < "3.11"
+matplotlib==3.10.9; python_version < "3.11"
+torch==2.15.0; python_version >= "3.11"
+matplotlib==3.11.2; python_version >= "3.11"
