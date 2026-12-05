@@ -80,7 +80,7 @@ def _run_cases(args: argparse.Namespace) -> None:
 
     if rank == 0:
         with args.csv.open("w", newline="", encoding="utf-8") as output:
-            writer = csv.writer(output)
+            writer = csv.writer(output, lineterminator="\n")
             writer.writerow(
                 ("collective", "algorithm", "ranks", "message_bytes", "trial", "rank", "elapsed_ns")
             )

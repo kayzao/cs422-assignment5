@@ -14,13 +14,13 @@ from matplotlib import pyplot as plt
 
 SERIES = {
     "allgather": (
-        ("ring", "Ring", "#2166ac", "o"),
-        ("recursive-doubling", "Recursive doubling", "#b34d00", "s"),
-        ("swing", "Swing", "#147d5d", "^"),
+        ("ring", "Ring", "#2166ac", "o", "-"),
+        ("recursive-doubling", "Recursive doubling", "#b34d00", "s", "--"),
+        ("swing", "Swing", "#147d5d", "^", "-."),
     ),
     "broadcast": (
-        ("binary-tree", "Binary tree", "#2166ac", "o"),
-        ("binomial-tree", "Binomial tree", "#b34d00", "s"),
+        ("binary-tree", "Binary tree", "#2166ac", "o", "-"),
+        ("binomial-tree", "Binomial tree", "#b34d00", "s", "--"),
     ),
 }
 TITLES = {"allgather": "AllGather", "broadcast": "Broadcast"}
@@ -72,9 +72,18 @@ def _plot(
         size = _size_label(cases[0][1])
         ax.set_title(f"{TITLES[collective]} by rank count · {size}", loc="left")
 
-    for algorithm, label, color, marker in SERIES[collective]:
+    for algorithm, label, color, marker, linestyle in SERIES[collective]:
         times = [medians[collective, algorithm, ranks, size] for ranks, size in cases]
-        ax.plot(values, times, label=label, color=color, marker=marker, linewidth=2)
+        ax.plot(
+            values,
+            times,
+            label=label,
+            color=color,
+            marker=marker,
+            linestyle=linestyle,
+            markerfacecolor=color if linestyle == "-" else "none",
+            linewidth=2,
+        )
 
     ax.set_ylabel("Median completion time (ms)")
     ax.set_yscale("log")
