@@ -2,8 +2,8 @@
   "backend": "gloo",
   "platform": "macOS-26.6.2-arm64-arm-64bit",
   "logical_cpus": 10,
-  "python": "3.12.16",
-  "pytorch": "2.15.0",
+  "python": "3.10.22",
+  "pytorch": "2.14.1",
   "threads_per_rank": 1,
   "ranks": [
     2,
