@@ -1,0 +1,27 @@
+{
+  "backend": "gloo",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "logical_cpus": 10,
+  "python": "3.12.16",
+  "pytorch": "2.15.0",
+  "threads_per_rank": 1,
+  "ranks": [
+    2,
+    4,
+    8
+  ],
+  "size_sweep_ranks": 8,
+  "size_sweep_bytes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    8388608
+  ],
+  "fixed_message_bytes": 1048576,
+  "warmups": 5,
+  "trials": 20
+}
